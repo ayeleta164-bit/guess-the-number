@@ -28,6 +28,7 @@ You can send a link to a friend and they can play on their phone without explana
 ## Change log
 - v1.0 - first version: game, tests, automatic deploy.
 - v1.0 redesign - dark game look, big colored feedback, guess history.
+- v1.0 colors - flat slate grey background (#646e7c), ice blue Guess button with black text, dark message box. No purple or pink.
 
 ## Drafts (not approved for development)
 _None yet._
