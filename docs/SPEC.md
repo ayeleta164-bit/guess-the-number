@@ -30,6 +30,19 @@ A short browser game anyone can play within seconds, with no sign-up.
   Title "Guess the Number", description "Can you guess the number in under 6 tries?".
 - Demo of every screen: https://claude.ai/artifact/C4tL33vFMtnFRb5eamHvat
 
+## Popups
+Same card style as the game, over a light dim layer. Close with the button, a tap outside, or Escape.
+
+| When | Title | Text | Button |
+|---|---|---|---|
+| First visit only | How to play | Guess a number from 1 to 100. I'll tell you higher or lower. | Let's go |
+| Win in under 6 tries (5 or fewer) | Incredible! | Under 6 tries. Only the sharpest make it. | Continue |
+| Win in one try more than the previous best | Almost there! | Just one try away from your best. | Continue |
+
+- Incredible! wins over Almost there! when both apply.
+- No popup for other wins, a new best only, or invalid input (the message box covers those).
+- There is no "almost under 6" popup on purpose: only success is mentioned.
+
 ## Out of scope for v1.0
 Difficulty levels, shared leaderboard, sounds.
 
@@ -42,6 +55,7 @@ You can send a link to a friend and they can play on their phone without explana
 - v1.0 colors - flat slate grey background (#646e7c), ice blue Guess button with black text, dark message box. No purple or pink.
 - v1.0 screens - fixed design on all screens, Ready? soft grey, Correct! sage green, new Oops and Correct! texts.
 - v1.0 link preview - image, title and description shown when the link is shared.
+- v1.1 popups - How to play, Incredible!, Almost there!
 
 ## Drafts (not approved for development)
 _None yet._
