@@ -25,6 +25,9 @@ A short browser game anyone can play within seconds, with no sign-up.
   Ready? #c3cad5, Higher #fde68a, Lower #bae6fd, Oops #fda4af, Correct! #b5d3b0.
 - Guess / Play again button: ice blue #b0dff8 with black text. No glow frames.
 - On the win screen, Play again replaces the input row in the same place, so the card keeps its size.
+- Link preview (when the link is shared): image `assets/og-image.png` (1200x630) with the title
+  "Can you guess the number in under 6 tries?", a small ? box and a row of guesses.
+  Title "Guess the Number", description "Can you guess the number in under 6 tries?".
 - Demo of every screen: https://claude.ai/artifact/C4tL33vFMtnFRb5eamHvat
 
 ## Out of scope for v1.0
@@ -38,6 +41,7 @@ You can send a link to a friend and they can play on their phone without explana
 - v1.0 redesign - dark game look, big colored feedback, guess history.
 - v1.0 colors - flat slate grey background (#646e7c), ice blue Guess button with black text, dark message box. No purple or pink.
 - v1.0 screens - fixed design on all screens, Ready? soft grey, Correct! sage green, new Oops and Correct! texts.
+- v1.0 link preview - image, title and description shown when the link is shared.
 
 ## Drafts (not approved for development)
 _None yet._
