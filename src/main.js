@@ -1,5 +1,6 @@
 // Connects the game logic to the page.
 import { newGame, guess, updateBest, MIN, MAX } from "./game.js";
+import { trackVisit, trackWin } from "./stats.js";
 
 const BEST_KEY = "guess-the-number:best";
 
@@ -74,6 +75,7 @@ form.addEventListener("submit", (event) => {
     const isNewBest = best === null || game.tries < best;
     best = updateBest(best, game.tries);
     saveBest(best);
+    trackWin();
     detail += isNewBest ? " New best!" : ` Best is ${best}.`;
   }
   render({ ...result, detail });
@@ -90,3 +92,4 @@ newGameBtn.addEventListener("click", () => {
 });
 
 render();
+trackVisit();

@@ -24,6 +24,10 @@ npm start    # serve the game at http://localhost:3000
 
 Page views are counted with GoatCounter (no cookies): https://ayeletassael.goatcounter.com
 
+Extra events (see `src/stats.js`), nothing is shown to the player:
+- `visit-first`, `visit-2-5`, `visit-6+`: how many times this browser has opened the game. The count stays in the browser; only the category is sent.
+- `game-won`: a game was played to the end.
+
 ## Release flow
 
 Push to `main` -> GitHub Actions runs the tests -> if they pass, the game is published to GitHub Pages.
