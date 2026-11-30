@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Number</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Guess the Number</h1>
+    <p id="message" data-status="info" aria-live="polite"></p>
+    <form id="guess-form">
+      <input id="guess-input" type="text" inputmode="numeric" autocomplete="off"
+             placeholder="1 - 100" aria-label="Your guess" autofocus>
+      <button type="submit">Guess</button>
+    </form>
+    <button id="new-game" type="button" hidden>New Game</button>
+    <div class="stats">
+      <span id="tries"></span>
+      <span id="best"></span>
+    </div>
+  </main>
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>
