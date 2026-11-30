@@ -46,7 +46,9 @@
     </div>
   </main>
   <script type="module" src="src/main.js"></script>
-  <!-- Visitor counting (GoatCounter): no cookies, no personal tracking -->
+  <!-- Visitor counting (GoatCounter): no cookies, no personal tracking.
+       Count every visit as the same page, ignoring extras like ?v=2 -->
+  <script>window.goatcounter = { path: () => "/guess-the-number" };</script>
   <script data-goatcounter="https://ayeletassael.goatcounter.com/count"
           async src="https://gc.zgo.at/count.js"></script>
 </body>
