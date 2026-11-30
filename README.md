@@ -20,6 +20,10 @@ npm test     # run the tests (needs Node.js 18+)
 npm start    # serve the game at http://localhost:3000
 ```
 
+## Visitor stats
+
+Page views are counted with GoatCounter (no cookies): https://ayeletassael.goatcounter.com
+
 ## Release flow
 
 Push to `main` -> GitHub Actions runs the tests -> if they pass, the game is published to GitHub Pages.
