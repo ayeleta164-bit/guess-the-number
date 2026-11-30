@@ -3,22 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0b1e">
   <title>Guess the Number</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <main>
-    <h1>Guess the Number</h1>
-    <p id="message" data-status="info" aria-live="polite"></p>
+    <p class="eyebrow">Guess the Number</p>
+
+    <section class="display" data-status="info">
+      <p id="message" aria-live="polite"></p>
+      <p id="sub"></p>
+    </section>
+
     <form id="guess-form">
       <input id="guess-input" type="text" inputmode="numeric" autocomplete="off"
-             placeholder="1 - 100" aria-label="Your guess" autofocus>
-      <button type="submit">Guess</button>
+             placeholder="?" aria-label="Your guess" maxlength="3" autofocus>
+      <button id="guess-btn" type="submit">Guess</button>
     </form>
-    <button id="new-game" type="button" hidden>New Game</button>
+    <button id="new-game" type="button" hidden>Play again</button>
+
+    <ol id="history" aria-label="Your guesses"></ol>
+
     <div class="stats">
-      <span id="tries"></span>
-      <span id="best"></span>
+      <div class="stat"><span class="label">Tries</span><span id="tries" class="value">0</span></div>
+      <div class="stat"><span class="label">Best</span><span id="best" class="value">-</span></div>
     </div>
   </main>
   <script type="module" src="src/main.js"></script>
