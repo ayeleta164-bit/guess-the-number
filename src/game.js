@@ -14,37 +14,38 @@ export function newGame(secret = randomSecret()) {
 // Turns raw text from the input box into a number, or an error.
 export function parseGuess(text) {
   const trimmed = String(text).trim();
+  const error = `Enter a number from ${MIN} to ${MAX}`;
   if (!/^\d+$/.test(trimmed)) {
-    return { ok: false, error: `Please enter a number between ${MIN} and ${MAX}` };
+    return { ok: false, error };
   }
   const value = Number(trimmed);
   if (value < MIN || value > MAX) {
-    return { ok: false, error: `Please enter a number between ${MIN} and ${MAX}` };
+    return { ok: false, error };
   }
   return { ok: true, value };
 }
 
-// Returns the new game state and the message to show.
+// Returns the new game state, a short message, a detail line and a status.
 // Invalid input does not count as a try.
 export function guess(game, text) {
   if (game.won) {
-    return { game, message: "Game over. Press New Game to play again", status: "info" };
+    return { game, message: "Correct!", detail: "Press Play again", status: "win" };
   }
   const parsed = parseGuess(text);
   if (!parsed.ok) {
-    return { game, message: parsed.error, status: "error" };
+    return { game, message: "Oops", detail: parsed.error, status: "error" };
   }
   const tries = game.tries + 1;
   if (parsed.value < game.secret) {
-    return { game: { ...game, tries }, message: "Higher", status: "hint" };
+    return { game: { ...game, tries }, message: "Higher", detail: "Try again", status: "higher" };
   }
   if (parsed.value > game.secret) {
-    return { game: { ...game, tries }, message: "Lower", status: "hint" };
+    return { game: { ...game, tries }, message: "Lower", detail: "Try again", status: "lower" };
   }
-  const word = tries === 1 ? "try" : "tries";
   return {
     game: { ...game, tries, won: true },
-    message: `You got it in ${tries} ${word}!`,
+    message: "Correct!",
+    detail: `${tries} ${tries === 1 ? "try" : "tries"}.`,
     status: "win",
   };
 }

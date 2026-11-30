@@ -9,15 +9,23 @@ A short browser game anyone can play within seconds, with no sign-up.
 1. The game picks a secret number from 1 to 100.
 2. The player types a guess and presses **Guess**.
 3. The game answers **Higher** or **Lower**.
-4. On a correct guess it shows **You got it in X tries!**
+4. On a correct guess it shows **Correct!** and **X tries. New best!** (or **Best is Y.**)
 5. **Play again** starts a new round.
 
 ## Requirements
 - All text in English, left to right, no emoji.
 - Personal best (fewest tries) is saved in the browser and shown on screen.
-- Invalid input (empty, letters, out of range) shows a friendly message and does not count as a try.
+- Invalid input (empty, letters, out of range) shows **Oops** / *Enter a number from 1 to 100* and does not count as a try.
 - Works well on phones.
 - Shows the history of guesses in the current round (added in the redesign).
+
+## Design (fixed, same on every screen)
+- Background: flat slate grey #646e7c. Card: see-through panel with a thin frame.
+- Message box: dark, same size on every screen. Message is 36px, only its colour changes:
+  Ready? #c3cad5, Higher #fde68a, Lower #bae6fd, Oops #fda4af, Correct! #b5d3b0.
+- Guess / Play again button: ice blue #b0dff8 with black text. No glow frames.
+- On the win screen, Play again replaces the input row in the same place, so the card keeps its size.
+- Demo of every screen: https://claude.ai/artifact/C4tL33vFMtnFRb5eamHvat
 
 ## Out of scope for v1.0
 Difficulty levels, shared leaderboard, sounds.
@@ -29,6 +37,7 @@ You can send a link to a friend and they can play on their phone without explana
 - v1.0 - first version: game, tests, automatic deploy.
 - v1.0 redesign - dark game look, big colored feedback, guess history.
 - v1.0 colors - flat slate grey background (#646e7c), ice blue Guess button with black text, dark message box. No purple or pink.
+- v1.0 screens - fixed design on all screens, Ready? soft grey, Correct! sage green, new Oops and Correct! texts.
 
 ## Drafts (not approved for development)
 _None yet._

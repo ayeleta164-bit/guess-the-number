@@ -5,7 +5,6 @@ const BEST_KEY = "guess-the-number:best";
 
 const form = document.getElementById("guess-form");
 const input = document.getElementById("guess-input");
-const guessBtn = document.getElementById("guess-btn");
 const display = document.querySelector(".display");
 const message = document.getElementById("message");
 const sub = document.getElementById("sub");
@@ -35,19 +34,12 @@ function saveBest(value) {
   }
 }
 
-function subtitle(status) {
-  if (status === "win") {
-    return game.tries === best ? "New best score" : `Your best is ${best}`;
-  }
-  if (status === "hint") return "Try again";
-  if (status === "error") return "That one didn't count";
-  return `Pick a number from ${MIN} to ${MAX}`;
-}
+const START = { message: "Ready?", detail: `Pick a number from ${MIN} to ${MAX}`, status: "ready" };
 
-function render(text = "Ready?", status = "info") {
+function render({ message: text, detail, status } = START) {
   message.textContent = text;
-  sub.textContent = subtitle(status);
-  display.dataset.status = text === "Higher" ? "higher" : text === "Lower" ? "lower" : status;
+  sub.textContent = detail;
+  display.dataset.status = status;
 
   // Restart the pop animation on every update.
   display.classList.remove("pop");
@@ -65,8 +57,7 @@ function render(text = "Ready?", status = "info") {
 
   triesEl.textContent = game.tries;
   bestEl.textContent = best ?? "-";
-  input.disabled = game.won;
-  guessBtn.disabled = game.won;
+  form.hidden = game.won;
   newGameBtn.hidden = !game.won;
 }
 
@@ -75,15 +66,17 @@ form.addEventListener("submit", (event) => {
   const value = input.value.trim();
   const result = guess(game, value);
   game = result.game;
-  if (result.status === "hint" || result.status === "win") {
-    const hint = result.status === "win" ? "correct" : result.message.toLowerCase();
-    history.push({ value, hint });
+  let detail = result.detail;
+  if (["higher", "lower", "win"].includes(result.status)) {
+    history.push({ value, hint: result.status === "win" ? "correct" : result.status });
   }
   if (result.status === "win") {
+    const isNewBest = best === null || game.tries < best;
     best = updateBest(best, game.tries);
     saveBest(best);
+    detail += isNewBest ? " New best!" : ` Best is ${best}.`;
   }
-  render(result.message, result.status);
+  render({ ...result, detail });
   input.value = "";
   if (game.won) newGameBtn.focus();
   else input.focus();

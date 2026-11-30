@@ -24,11 +24,18 @@ test("correct guess wins and counts tries", () => {
   const result = guess(game, "42");
   assert.equal(result.game.won, true);
   assert.equal(result.game.tries, 3);
-  assert.equal(result.message, "You got it in 3 tries!");
+  assert.equal(result.message, "Correct!");
+  assert.equal(result.detail, "3 tries.");
 });
 
 test("first-try win uses singular 'try'", () => {
-  assert.equal(guess(newGame(7), "7").message, "You got it in 1 try!");
+  assert.equal(guess(newGame(7), "7").detail, "1 try.");
+});
+
+test("too low and too high have their own status", () => {
+  const game = newGame(50);
+  assert.equal(guess(game, "10").status, "higher");
+  assert.equal(guess(game, "90").status, "lower");
 });
 
 test("invalid input shows an error and does not count as a try", () => {
@@ -36,6 +43,8 @@ test("invalid input shows an error and does not count as a try", () => {
   for (const bad of ["", "   ", "abc", "0", "101", "-5", "3.5"]) {
     const result = guess(game, bad);
     assert.equal(result.status, "error", `input: "${bad}"`);
+    assert.equal(result.message, "Oops");
+    assert.equal(result.detail, "Enter a number from 1 to 100");
     assert.equal(result.game.tries, 0);
   }
 });
