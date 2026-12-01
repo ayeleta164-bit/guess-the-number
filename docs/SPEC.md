@@ -31,13 +31,15 @@ A short browser game anyone can play within seconds, with no sign-up.
 - Demo of every screen: https://claude.ai/artifact/C4tL33vFMtnFRb5eamHvat
 
 ## Popups
-Same card style as the game, over a light dim layer. Close with the button, a tap outside, or Escape.
+See-through card (frosted glass) over the game, almost no dimming. Close with the button, a tap outside, or Escape.
 
-| When | Title | Text | Button |
+| When | Title (colour) | Text | Button |
 |---|---|---|---|
-| First visit only | How to play | Guess a number from 1 to 100. I'll tell you higher or lower. | Let's go |
-| Win in under 6 tries (5 or fewer) | Incredible! | Under 6 tries. Only the sharpest make it. | Continue |
-| Win in one try more than the previous best | Almost there! | Just one try away from your best. | Continue |
+| Win in under 6 tries (5 or fewer) | Incredible! (sage #b5d3b0) | Under 6 tries. Only the sharpest make it. | Continue |
+| Win in one try more than the previous best | Almost there! (sand #e9dcc3) | Just one try away from your best. | Continue |
+
+How to play is not a popup: a small see-through banner at the top of the screen, first visit only:
+**How to play** Guess a number from 1 to 100. I'll tell you higher or lower. It closes with the x or after the first guess.
 
 - Incredible! wins over Almost there! when both apply.
 - No popup for other wins, a new best only, or invalid input (the message box covers those).

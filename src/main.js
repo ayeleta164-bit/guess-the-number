@@ -133,4 +133,8 @@ trackVisit();
 
 let storage = null;
 try { storage = window.localStorage; } catch { /* blocked */ }
-if (storage && shouldShowIntro(storage)) showPopup("intro");
+// How to play banner: first visit only, gone after the first guess or on close.
+const intro = document.getElementById("intro");
+if (storage && shouldShowIntro(storage)) intro.hidden = false;
+document.getElementById("intro-close").addEventListener("click", () => { intro.hidden = true; });
+form.addEventListener("submit", () => { intro.hidden = true; });

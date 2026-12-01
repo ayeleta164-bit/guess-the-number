@@ -1,12 +1,6 @@
 // Which popup to show, and what it says. No DOM here, so it can be tested.
 
 export const POPUPS = {
-  intro: {
-    title: "How to play",
-    text: "Guess a number from 1 to 100. I'll tell you higher or lower.",
-    button: "Let's go",
-    tone: "ready",
-  },
   incredible: {
     title: "Incredible!",
     text: "Under 6 tries. Only the sharpest make it.",
@@ -17,7 +11,7 @@ export const POPUPS = {
     title: "Almost there!",
     text: "Just one try away from your best.",
     button: "Continue",
-    tone: "higher",
+    tone: "almost",
   },
 };
 
@@ -31,7 +25,7 @@ export function winPopup(tries, previousBest) {
   return null;
 }
 
-// The intro shows once per browser.
+// The How to play banner shows once per browser.
 export function shouldShowIntro(storage) {
   try {
     if (storage.getItem(INTRO_KEY)) return false;
