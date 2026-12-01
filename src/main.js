@@ -1,6 +1,7 @@
 // Connects the game logic to the page.
 import { newGame, guess, updateBest, MIN, MAX } from "./game.js";
 import { trackVisit, trackWin } from "./stats.js";
+import { POPUPS, winPopup, shouldShowIntro } from "./popups.js";
 
 const BEST_KEY = "guess-the-number:best";
 
@@ -13,6 +14,11 @@ const historyEl = document.getElementById("history");
 const triesEl = document.getElementById("tries");
 const bestEl = document.getElementById("best");
 const newGameBtn = document.getElementById("new-game");
+const popup = document.getElementById("popup");
+const popupCard = popup.querySelector(".popup-card");
+const popupTitle = document.getElementById("popup-title");
+const popupText = document.getElementById("popup-text");
+const popupBtn = document.getElementById("popup-btn");
 
 let game = newGame();
 let best = loadBest();
@@ -71,8 +77,10 @@ form.addEventListener("submit", (event) => {
   if (["higher", "lower", "win"].includes(result.status)) {
     history.push({ value, hint: result.status === "win" ? "correct" : result.status });
   }
+  let popupKind = null;
   if (result.status === "win") {
     const isNewBest = best === null || game.tries < best;
+    popupKind = winPopup(game.tries, best);
     best = updateBest(best, game.tries);
     saveBest(best);
     trackWin();
@@ -82,6 +90,7 @@ form.addEventListener("submit", (event) => {
   input.value = "";
   if (game.won) newGameBtn.focus();
   else input.focus();
+  if (result.status === "win" && popupKind) showPopup(popupKind);
 });
 
 newGameBtn.addEventListener("click", () => {
@@ -91,5 +100,41 @@ newGameBtn.addEventListener("click", () => {
   input.focus();
 });
 
+// Popups
+let focusAfterPopup = null;
+
+function showPopup(kind) {
+  const { title, text, button, tone } = POPUPS[kind];
+  popupTitle.textContent = title;
+  popupText.textContent = text;
+  popupBtn.textContent = button;
+  popupCard.dataset.tone = tone;
+  focusAfterPopup = document.activeElement;
+  popup.hidden = false;
+  popupBtn.focus();
+}
+
+function hidePopup() {
+  if (popup.hidden) return;
+  popup.hidden = true;
+  focusAfterPopup?.focus();
+}
+
+popupBtn.addEventListener("click", hidePopup);
+popup.addEventListener("click", (event) => {
+  if (event.target === popup) hidePopup(); // tap outside the card
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") hidePopup();
+});
+
 render();
 trackVisit();
+
+let storage = null;
+try { storage = window.localStorage; } catch { /* blocked */ }
+// How to play banner: first visit only, gone after the first guess or on close.
+const intro = document.getElementById("intro");
+if (storage && shouldShowIntro(storage)) intro.hidden = false;
+document.getElementById("intro-close").addEventListener("click", () => { intro.hidden = true; });
+form.addEventListener("submit", () => { intro.hidden = true; });

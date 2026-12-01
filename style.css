@@ -16,6 +16,7 @@
   --lower: #bae6fd;
   --error: #fda4af;
   --win: #b5d3b0;
+  --almost: #e9dcc3;
 }
 
 * { box-sizing: border-box; }
@@ -178,6 +179,84 @@ button:focus { outline: none; }
 }
 .stat .value { font-size: 22px; font-weight: 700; }
 
+/* Popup: same card style as the game, over a soft dim layer */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(40, 46, 56, 0.1);
+}
+.popup[hidden] { display: none; }
+.popup-card {
+  --tone: var(--ready);
+  width: 100%;
+  max-width: 340px;
+  padding: 28px 20px 20px;
+  border-radius: 24px;
+  text-align: center;
+  background: rgba(108, 118, 132, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  animation: pop 0.28s ease-out;
+}
+.popup-card[data-tone="almost"] { --tone: var(--almost); }
+.popup-card[data-tone="win"] { --tone: var(--win); }
+.popup-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--tone);
+}
+.popup-text {
+  margin: 10px 0 22px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+#popup-btn { width: 100%; height: 52px; }
+
+/* How to play: small banner at the top, first visit only. Does not cover the game. */
+.intro {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  width: calc(100% - 32px);
+  max-width: 380px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 8px 10px 14px;
+  border-radius: 14px;
+  background: rgba(108, 118, 132, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+}
+.intro[hidden] { display: none; }
+.intro p { margin: 0; flex: 1; }
+.intro b { color: var(--text); margin-right: 4px; }
+#intro-close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 20px;
+  line-height: 1;
+  background: transparent;
+  color: var(--muted);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .pop { animation: none; }
+  .pop, .popup-card { animation: none; }
 }
