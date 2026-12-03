@@ -2,14 +2,20 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { winPopup, shouldShowIntro, POPUPS } from "../src/popups.js";
 
-test("under 6 tries shows Incredible!", () => {
-  assert.equal(winPopup(5, null), "incredible");
-  assert.equal(winPopup(1, 7), "incredible");
+test("the first time under 6 tries shows Incredible!", () => {
+  assert.equal(winPopup(5, null), "incredible"); // no best yet
+  assert.equal(winPopup(4, 8), "incredible");    // best was 6 or more
+  assert.equal(winPopup(5, 6), "incredible");    // best was exactly 6
 });
 
-test("Incredible! wins over Almost there!", () => {
-  // Best was 4, won in 5: both apply, Incredible! is shown.
-  assert.equal(winPopup(5, 4), "incredible");
+test("Incredible! does not repeat once the best is already under 6", () => {
+  assert.equal(winPopup(3, 5), null);     // new best, already under 6: New best! in the box only
+  assert.equal(winPopup(5, 3), null);     // two away from best
+  assert.equal(winPopup(4, 4), null);     // tied the best
+});
+
+test("Almost there! still shows when the best is already under 6", () => {
+  assert.equal(winPopup(5, 4), "almost");
 });
 
 test("one try more than the best shows Almost there!", () => {

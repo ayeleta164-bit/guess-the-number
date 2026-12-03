@@ -35,12 +35,13 @@ See-through card (frosted glass) over the game, almost no dimming. Close with th
 
 | When | Title (colour) | Text | Button |
 |---|---|---|---|
-| Win in under 6 tries (5 or fewer) | Incredible! (sage #b5d3b0) | Under 6 tries. Only the sharpest make it. | Continue |
+| First time a win is under 6 tries (no best yet, or best was 6+) | Incredible! (sage #b5d3b0) | Under 6 tries. Only the sharpest make it. | Continue |
 | Win in one try more than the previous best | Almost there! (sand #e9dcc3) | Just one try away from your best. | Continue |
 
 How to play is not a popup: a small see-through banner at the top of the screen, first visit only:
 **How to play** Guess a number from 1 to 100. I'll tell you higher or lower. It closes with the x or after the first guess.
 
+- Incredible! shows only the first time a player gets under 6. After that, a new best shows only "New best!" in the message box.
 - Incredible! wins over Almost there! when both apply.
 - No popup for other wins, a new best only, or invalid input (the message box covers those).
 - There is no "almost under 6" popup on purpose: only success is mentioned.
@@ -58,6 +59,7 @@ You can send a link to a friend and they can play on their phone without explana
 - v1.0 screens - fixed design on all screens, Ready? soft grey, Correct! sage green, new Oops and Correct! texts.
 - v1.0 link preview - image, title and description shown when the link is shared.
 - v1.1 popups - How to play, Incredible!, Almost there!
+- v1.1 popups - Incredible! only the first time under 6.
 
 ## Drafts (not approved for development)
 _None yet._
