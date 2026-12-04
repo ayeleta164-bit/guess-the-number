@@ -1,6 +1,6 @@
 {
   "name": "Guess the Number",
-  "short_name": "Guess #",
+  "short_name": "Guess It",
   "start_url": "../",
   "scope": "../",
   "display": "browser",
