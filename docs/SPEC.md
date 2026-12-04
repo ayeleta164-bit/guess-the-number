@@ -31,8 +31,9 @@ A short browser game anyone can play within seconds, with no sign-up.
 - Demo of every screen: https://claude.ai/artifact/C4tL33vFMtnFRb5eamHvat
 
 ## Home screen icon
-- Ice blue ? in a dark rounded box on the slate background (`assets/icon-*.png`, `assets/apple-touch-icon.png`).
-- Name under the icon: "Guess".
+- "32" in ice blue on the slate background, with a yellow up arrow and an ice blue down arrow under it
+  (`assets/icon-*.png`, `assets/apple-touch-icon.png`).
+- Name under the icon: "Guess the Number". The phone sets its colour (usually white) and may shorten it.
 - Opens in the normal browser, so the best score stays the same as when playing from a link.
 
 ## Popups
