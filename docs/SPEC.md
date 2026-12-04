@@ -33,7 +33,7 @@ A short browser game anyone can play within seconds, with no sign-up.
 ## Home screen icon
 - "32" in ice blue on the slate background, with a yellow up arrow and an ice blue down arrow under it
   (`assets/icon-*.png`, `assets/apple-touch-icon.png`).
-- Name under the icon: "Guess the Number". The phone sets its colour (usually white) and may shorten it.
+- Name under the icon: "Guess #" (short enough to show in full). The phone sets its colour, usually white.
 - Opens in the normal browser, so the best score stays the same as when playing from a link.
 
 ## Popups
