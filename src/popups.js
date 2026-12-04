@@ -17,10 +17,12 @@ export const POPUPS = {
 
 const INTRO_KEY = "guess-the-number:seen-intro";
 
-// After a win: "incredible" for under 6 tries (it wins over everything else),
+// After a win:
+// "incredible" the first time a player gets under 6 tries (no best yet, or best was 6+),
 // "almost" for one try more than the previous best, otherwise no popup.
 export function winPopup(tries, previousBest) {
-  if (tries < 6) return "incredible";
+  const firstTimeUnder6 = tries < 6 && (previousBest === null || previousBest >= 6);
+  if (firstTimeUnder6) return "incredible";
   if (previousBest !== null && tries === previousBest + 1) return "almost";
   return null;
 }
