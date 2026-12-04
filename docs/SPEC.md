@@ -30,6 +30,12 @@ A short browser game anyone can play within seconds, with no sign-up.
   Title "Guess the Number", description "Can you guess the number in under 6 tries?".
 - Demo of every screen: https://claude.ai/artifact/C4tL33vFMtnFRb5eamHvat
 
+## New game (mid-game)
+- A small underlined "New game" link under the Tries / Best boxes.
+- Shows only mid-game: after the first guess and before a win (the win screen has Play again).
+- Starts a new round with a new number. Tries reset; the best score stays.
+- Its space is always kept, so the card does not change size when it appears.
+
 ## Home screen icon
 - "32" in ice blue on the slate background, with a yellow up arrow and an ice blue down arrow under it
   (`assets/icon-*.png`, `assets/apple-touch-icon.png`).
@@ -66,6 +72,7 @@ You can send a link to a friend and they can play on their phone without explana
 - v1.0 link preview - image, title and description shown when the link is shared.
 - v1.1 popups - How to play, Incredible!, Almost there!
 - v1.1 popups - Incredible! only the first time under 6.
+- v1.1 new game - "New game" link to restart mid-game.
 
 ## Drafts (not approved for development)
 _None yet._

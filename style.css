@@ -257,6 +257,21 @@ button:focus { outline: none; }
   color: var(--muted);
 }
 
+/* New game link: mid-game only. Its space is always kept, so the card never changes size. */
+.restart-link {
+  display: block;
+  margin: 14px auto 0;
+  padding: 4px 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  box-shadow: none;
+}
+.restart-link.is-hidden { visibility: hidden; }
+
 @media (prefers-reduced-motion: reduce) {
   .pop, .popup-card { animation: none; }
 }
