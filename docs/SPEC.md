@@ -30,6 +30,11 @@ A short browser game anyone can play within seconds, with no sign-up.
   Title "Guess the Number", description "Can you guess the number in under 6 tries?".
 - Demo of every screen: https://claude.ai/artifact/C4tL33vFMtnFRb5eamHvat
 
+## Home screen icon
+- Ice blue ? in a dark rounded box on the slate background (`assets/icon-*.png`, `assets/apple-touch-icon.png`).
+- Name under the icon: "Guess".
+- Opens in the normal browser, so the best score stays the same as when playing from a link.
+
 ## Popups
 See-through card (frosted glass) over the game, almost no dimming. Close with the button, a tap outside, or Escape.
 
