@@ -14,6 +14,7 @@ const historyEl = document.getElementById("history");
 const triesEl = document.getElementById("tries");
 const bestEl = document.getElementById("best");
 const newGameBtn = document.getElementById("new-game");
+const restartBtn = document.getElementById("restart");
 const popup = document.getElementById("popup");
 const popupCard = popup.querySelector(".popup-card");
 const popupTitle = document.getElementById("popup-title");
@@ -66,6 +67,9 @@ function render({ message: text, detail, status } = START) {
   bestEl.textContent = best ?? "-";
   form.hidden = game.won;
   newGameBtn.hidden = !game.won;
+  // New game link: only mid-game (after the first guess, before a win).
+  restartBtn.classList.toggle("is-hidden", game.tries === 0 || game.won);
+  restartBtn.tabIndex = game.tries === 0 || game.won ? -1 : 0;
 }
 
 form.addEventListener("submit", (event) => {
@@ -93,12 +97,15 @@ form.addEventListener("submit", (event) => {
   if (result.status === "win" && popupKind) showPopup(popupKind);
 });
 
-newGameBtn.addEventListener("click", () => {
+function startNewGame() {
   game = newGame();
   history = [];
   render();
   input.focus();
-});
+}
+
+newGameBtn.addEventListener("click", startNewGame);
+restartBtn.addEventListener("click", startNewGame); // gives up the current game; the best score stays
 
 // Popups
 let focusAfterPopup = null;
